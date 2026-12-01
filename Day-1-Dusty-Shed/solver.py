@@ -19,8 +19,9 @@ def find_top_three(IDs: list):
 
 def mult_top_three(id_dic: dict):
 
-    top_three = sorted(id_dic.values())
-    result = top_three[-1] * top_three[-2] * top_three[-3]
+    top_three = dict(sorted(id_dic.items(), key=lambda item: item[1], reverse=True))
+    top_three_key = list(top_three)
+    result = top_three_key[0] * top_three_key[1] * top_three_key[2]
     return result
 
 def main():
