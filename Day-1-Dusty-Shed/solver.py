@@ -24,6 +24,15 @@ def mult_top_three(id_dic: dict):
     result = top_three_key[0] * top_three_key[1] * top_three_key[2]
     return result
 
+
+def mult_bottom_three(id_dic: dict):
+
+    top_three = dict(sorted(id_dic.items(), key=lambda item: item[1]))
+    top_three_key = list(top_three)
+    result = top_three_key[0] * top_three_key[1] * top_three_key[2]
+    return result
+
+
 def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -38,7 +47,11 @@ def main():
     id_in_dict = find_top_three(lines)
     result = mult_top_three(id_in_dict)
 
-    print(result)
+    result_2 = mult_bottom_three(id_in_dict)
+
+
+    print("The result to part 1: ", result)
+    print("Part two's result is: ", result_2)
 
     return 0
 
