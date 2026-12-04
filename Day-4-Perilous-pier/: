@@ -1,0 +1,16 @@
+# Advent of Code 2026
+# Day 4: Perilous Pier
+
+
+test = "?rv"
+
+res = test in (test + test) [1:-1]
+print(res)
+
+
+def case_all_question(barcode: str) -> str:
+    new_string = ['r' for i in barcode]
+    new_string.join()
+    print(new_string)
+
+print(case_all_question("???"))
