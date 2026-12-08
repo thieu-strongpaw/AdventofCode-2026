@@ -8,13 +8,42 @@ from pathlib import Path
 
 def add_num(_microwave: str, button: str) -> str:
     num_val = button.rstrip(']').lstrip('[')
-    return (_microwave + num_val)[-3:]
+    return (_microwave + num_val)
 
 
 def mult_num(_microwave: str, button: str) -> str:
-    num_val = button.rstrip(']').lstrip('[*')
-    num_val = int(_microwave) * int(num_val)
+    striped_button = button.rstrip(']').lstrip('[*')
+    num_val = int(_microwave) * int(striped_button)
     return str(num_val)
+
+
+def div_num(_microwave: str, button: str) -> str:
+    striped_button = button.rstrip(']').lstrip('[/')
+    return str(int(_microwave) // int(striped_button))
+
+
+# [A->B]
+def swap_num(_microwave: str, button: str) -> str:
+    vals = ''
+    for i in button:
+        if i.isdigit(): vals += i
+    return _microwave.replace(vals[0], vals[1])
+
+
+def oct_num(_microwave: str) -> str:
+    oct_val = str(oct(int(_microwave)))
+    return oct_val[2:]
+
+
+def bksp(_microwave: str) -> str:
+    ret = ''
+    if _microwave == '0':
+        ret = _microwave
+    elif len(_microwave) == 1:
+        ret = '0'
+    else:
+        ret = _microwave[0:-1]
+    return ret
 
 
 def main():
@@ -23,16 +52,15 @@ def main():
     parser.add_argument("--input", type=Path, required=True, help="Input file from AoC")
     args = parser.parse_args()
 
-    microwave = '4'
+    microwave = '10'
 
 
     with open(args.input) as file:
         whole_input = file.readline()
         list_input = whole_input.split()
 
-        microwave = mult_num(microwave, '[*5]')
-        print(microwave)
-
+        for i in list_input:
+            print(i)
 
     return 0
 
