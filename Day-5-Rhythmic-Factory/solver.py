@@ -1,13 +1,16 @@
 # Advent of Code 2026
-# Day 4: Rhythmic Factory
+# Day 5: Rhythmic Factory
 
 
 import argparse
+from itertools import product
 from pathlib import Path
 
 
 def add_num(_microwave: str, button: str) -> str:
     num_val = button.rstrip(']').lstrip('[')
+    if _microwave == '0':
+        return num_val
     return (_microwave + num_val)
 
 
@@ -44,26 +47,48 @@ def bksp(_microwave: str) -> str:
     else:
         ret = _microwave[0:-1]
     return ret
+# [9] [bksp] [*9] [/2] [*5] [oct] [1->9] [0->2] [3]
+
+def parse_input(microwave: str, _button: str) -> str:
+    if _button in ('[9]', '[3]'):
+        return add_num(microwave, _button)
+    elif _button in ('[*5]', '[*9]'):
+        return mult_num(microwave, _button)
+    elif _button == '[/2]':
+        return div_num(microwave, _button)
+    elif _button in ('[1->9]', '[0->2]'):
+        return swap_num(microwave, _button)
+    elif _button == '[oct]':
+        return oct_num(microwave)
+    elif _button == '[bksp]':
+        return bksp(microwave)
+
+    raise ValueError(f'Unknown button: {_button}')
 
 
 def main():
 
-    parser = argparse.ArgumentParser(description="__doc__")
+    parser = argparse.ArgumentParser(description="Sum the reachable microwave displays")
     parser.add_argument("--input", type=Path, required=True, help="Input file from AoC")
     args = parser.parse_args()
-
-    microwave = '10'
-
 
     with open(args.input) as file:
         whole_input = file.readline()
         list_input = whole_input.split()
 
-        for i in list_input:
-            print(i)
+    reachable = {0}
+    for press_count in range(1, 4):
+        for buttons in product(list_input, repeat=press_count):
+            microwave = '0'
+            for button in buttons:
+                microwave = parse_input(microwave, button)
+            reachable.add(int(microwave))
+
+    print(sum(reachable))
 
     return 0
 
 
 if __name__ == "__main__":
     main()
+
