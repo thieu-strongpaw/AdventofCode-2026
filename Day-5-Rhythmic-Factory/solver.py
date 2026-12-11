@@ -3,6 +3,7 @@
 
 
 import argparse
+from collections import deque
 from itertools import product
 from pathlib import Path
 
@@ -84,8 +85,26 @@ def main():
                 microwave = parse_input(microwave, button)
             reachable.add(int(microwave))
 
-    print(sum(reachable))
 
+    print("Part 1: ", sum(reachable))
+
+    reachable = {0}
+    pending = deque([0])
+
+    while pending: 
+        microwave = str(pending.popleft())
+
+        for button in list_input:
+            next_value = int(parse_input(microwave, button ))
+
+            if next_value >= 10_000 or next_value in reachable:
+                continue
+
+            reachable.add(next_value)
+            pending.append(next_value)
+
+    print("Part 2: ", sum(reachable))
+    
     return 0
 
 
